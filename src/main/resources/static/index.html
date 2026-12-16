@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Horizon Hotel | Reservation System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Top Sticky Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" data-view="home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+                    </svg>
+                </span>
+                <div>
+                    <span class="brand-name">Grand Horizon</span>
+                    <span class="brand-sub">Hotel Reservation System</span>
+                </div>
+            </a>
+
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav id="nav-menu" class="nav-links">
+                <button class="nav-link active" data-view="home">Home</button>
+                <button class="nav-link" data-view="rooms">Rooms</button>
+                <button class="nav-link" data-view="3d">3D Tour</button>
+                <button class="nav-link" data-view="book">Book Room</button>
+                <button class="nav-link hidden" id="nav-customer-dash" data-view="customer-dashboard">My Dashboard</button>
+                <button class="nav-link hidden" id="nav-admin-dash" data-view="admin-dashboard">Admin Dashboard</button>
+                <button class="nav-link hidden" id="nav-history" data-view="history">History</button>
+                <button class="nav-link hidden" id="nav-cancel" data-view="cancel">Manage &amp; Cancel</button>
+                <button class="nav-link nav-cta" id="nav-auth-btn" data-view="auth">Sign In / Register</button>
+                <div class="nav-user-chip hidden" id="nav-user-chip">
+                    <span id="nav-user-label">Guest</span>
+                    <button class="btn btn-sm btn-outline-light" id="nav-logout-btn">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <main class="main-content">
+
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="view active">
+            <div class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <span class="hero-badge">Hospitality &amp; Interactive 3D Booking Portal</span>
+                        <h1>Experience Effortless Luxury &amp; Seamless Stays</h1>
+                        <p>
+                            Welcome to <strong>Grand Horizon Hotel</strong>. Explore interactive 3D rooms, search
+                            real-time room availability, reserve instantly with double-booking protection, and manage
+                            your stays from one unified portal.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" data-goto="rooms">Explore Rooms</button>
+                            <button class="btn btn-outline-light" data-goto="3d">Interactive 3D Tour</button>
+                        </div>
+                        <div class="hero-metrics" id="home-live-summary">
+                            <span><strong>12</strong> Rooms</span>
+                            <span><strong>3</strong> Categories</span>
+                            <span><strong>3D</strong> Interactive Models</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-search-card">
+                        <h2>Quick Availability Search</h2>
+                        <p class="muted">Find open rooms for your upcoming stay</p>
+                        <form id="home-search-form" class="stack-form">
+                            <div class="form-group">
+                                <label for="home-checkin">Check-In Date</label>
+                                <input type="date" id="home-checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="home-checkout">Check-Out Date</label>
+                                <input type="date" id="home-checkout" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="home-category">Room Category</label>
+                                <select id="home-category">
+                                    <option value="All Categories">All Categories</option>
+                                    <option value="Standard Room">Standard Room</option>
+                                    <option value="Deluxe Room">Deluxe Room</option>
+                                    <option value="Executive Suite">Executive Suite</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Search Availability</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h2>Our Room Categories</h2>
+                        <p class="muted">Thoughtfully curated rooms with interactive 3D walkthroughs</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline" data-goto="3d">Launch 3D Viewer</button>
+                        <button class="btn btn-secondary" data-goto="rooms">View All Rooms</button>
+                    </div>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-card cat-standard">
+                        <div class="cat-tag">Standard Room</div>
+                        <h3>Comfort &amp; Essential Elegance</h3>
+                        <p class="price-line">From <strong>Rs. 2,500</strong> <span>/ night</span></p>
+                        <p class="muted">Max 2 Guests &bull; Floor 1 &bull; King-Size Bed</p>
+                        <ul class="feature-list">
+                            <li>King-Size Bed, Television &amp; Work Desk</li>
+                            <li>Attached Modern Bathroom</li>
+                            <li>Free Wi-Fi &amp; Complimentary Breakfast</li>
+                        </ul>
+                        <div class="btn-group">
+                            <button class="btn btn-outline home-cat-btn" data-category="Standard Room">Search</button>
+                            <button class="btn btn-primary home-3d-btn" data-category="Standard Room">View 3D</button>
+                        </div>
+                    </article>
+
+                    <article class="category-card cat-deluxe featured">
+                        <div class="cat-tag">Deluxe Room</div>
+                        <h3>Elevated Balcony &amp; Skyline Views</h3>
+                        <p class="price-line">From <strong>Rs. 4,500</strong> <span>/ night</span></p>
+                        <p class="muted">Max 3 Guests &bull; Floor 2 &bull; Premium King Bed</p>
+                        <ul class="feature-list">
+                            <li>Premium King Bed, Lounge Sofa &amp; Balcony</li>
+                            <li>Spacious Interior &amp; Premium Bathroom</li>
+                            <li>Breakfast &amp; Dinner Included</li>
+                        </ul>
+                        <div class="btn-group">
+                            <button class="btn btn-outline home-cat-btn" data-category="Deluxe Room">Search</button>
+                            <button class="btn btn-primary home-3d-btn" data-category="Deluxe Room">View 3D</button>
+                        </div>
+                    </article>
+
+                    <article class="category-card cat-suite">
+                        <div class="cat-tag">Executive Suite</div>
+                        <h3>Presidential Luxury &amp; Private Lounge</h3>
+                        <p class="price-line">From <strong>Rs. 8,000</strong> <span>/ night</span></p>
+                        <p class="muted">Max 4 Guests &bull; Floor 3 &bull; Separate Bedroom &amp; Living Room</p>
+                        <ul class="feature-list">
+                            <li>Separate Bedroom, Living Room &amp; Large Windows</li>
+                            <li>Premium Furniture &amp; Luxury Jacuzzi Bathroom</li>
+                            <li>VIP Check-In &amp; All Meals Included</li>
+                        </ul>
+                        <div class="btn-group">
+                            <button class="btn btn-outline home-cat-btn" data-category="Executive Suite">Search</button>
+                            <button class="btn btn-primary home-3d-btn" data-category="Executive Suite">View 3D</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. UNIFIED AUTHENTICATION VIEW -->
+        <section id="view-auth" class="view">
+            <div class="container section-pad auth-container">
+                <div class="card auth-card">
+                    <div class="auth-header">
+                        <h1>Welcome to Grand Horizon</h1>
+                        <p class="muted">Sign in with your email or phone number, or create a guest account</p>
+                    </div>
+
+                    <div class="auth-tabs" id="auth-tabs">
+                        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+                        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+                    </div>
+
+                    <!-- Unified Login Form -->
+                    <form id="login-form" class="stack-form">
+                        <div class="form-group">
+                            <label for="login-identifier">Email Address or Phone Number *</label>
+                            <input type="text" id="login-identifier" placeholder="e.g. guest@example.com or 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password *</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        <div class="auth-row-between">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="login-remember">
+                                <span>Remember session</span>
+                            </label>
+                            <button type="button" class="link-btn" id="goto-forgot-btn">Forgot password?</button>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+
+                    <!-- Unified Customer Registration Form -->
+                    <form id="register-form" class="stack-form hidden">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name *</label>
+                            <input type="text" id="reg-name" placeholder="e.g. Priya Nair" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address *</label>
+                            <input type="email" id="reg-email" placeholder="priya@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number (10 digits) *</label>
+                            <input type="tel" id="reg-phone" placeholder="9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password (min 6 characters) *</label>
+                            <input type="password" id="reg-password" minlength="6" placeholder="Create a strong password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirm Password *</label>
+                            <input type="password" id="reg-confirm-password" minlength="6" placeholder="Re-enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+
+                    <!-- Forgot / Reset Password Form -->
+                    <form id="reset-password-form" class="stack-form hidden">
+                        <h3>Reset Your Password</h3>
+                        <p class="muted">Enter your registered email and phone number to set a new password.</p>
+                        <div class="form-group">
+                            <label for="reset-email">Registered Email Address *</label>
+                            <input type="email" id="reset-email" placeholder="priya@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-phone">Registered Phone Number *</label>
+                            <input type="tel" id="reset-phone" placeholder="9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-new-password">New Password (min 6 chars) *</label>
+                            <input type="password" id="reset-new-password" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-confirm-password">Confirm New Password *</label>
+                            <input type="password" id="reset-confirm-password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Reset Password</button>
+                        <button type="button" class="link-btn" id="forgot-back-btn">Back to Sign In</button>
+                    </form>
+
+                    <!-- Mandatory Initial Password Change (Admin First Login) -->
+                    <form id="force-change-pw-form" class="stack-form hidden">
+                        <div class="warning-banner">
+                            <strong>Password Change Required:</strong> You signed in with a temporary administrator password.
+                            Please set a new password before accessing the Admin Dashboard.
+                        </div>
+                        <div class="form-group">
+                            <label for="force-current-pw">Current / Temporary Password *</label>
+                            <input type="password" id="force-current-pw" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="force-new-pw">New Password (min 6 chars) *</label>
+                            <input type="password" id="force-new-pw" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Update Password &amp; Continue</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CUSTOMER DASHBOARD VIEW -->
+        <section id="view-customer-dashboard" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1 id="cust-welcome-title">Welcome Back!</h1>
+                        <p class="muted">Manage your upcoming stays, explore 3D rooms, and update your profile</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline" data-goto="3d">3D Room Tour</button>
+                        <button class="btn btn-secondary" data-goto="rooms">Search Rooms</button>
+                        <button class="btn btn-primary" data-goto="book">+ Book a Room</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid stats-4">
+                    <div class="stat-card stat-green">
+                        <span class="stat-label">Available Rooms Today</span>
+                        <strong class="stat-value" id="cust-stat-avail">0</strong>
+                        <span class="stat-sub" id="cust-stat-total-rooms">Out of 12 hotel rooms</span>
+                    </div>
+                    <div class="stat-card stat-teal">
+                        <span class="stat-label">My Active Stays</span>
+                        <strong class="stat-value" id="cust-stat-active">0</strong>
+                        <span class="stat-sub">Confirmed reservations</span>
+                    </div>
+                    <div class="stat-card stat-blue">
+                        <span class="stat-label">My Total Bookings</span>
+                        <strong class="stat-value" id="cust-stat-total">0</strong>
+                        <span class="stat-sub">Including past &amp; cancelled</span>
+                    </div>
+                    <div class="stat-card stat-amber">
+                        <span class="stat-label">Total Stay Value</span>
+                        <strong class="stat-value" id="cust-stat-spent">Rs. 0</strong>
+                        <span class="stat-sub">Confirmed paid bookings</span>
+                    </div>
+                </div>
+
+                <div class="booking-layout mt-24">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>My Recent Reservations</h2>
+                            <button class="btn btn-outline btn-sm" data-goto="history">View Full History</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Room</th>
+                                        <th>Dates</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cust-recent-body">
+                                    <tr><td colspan="6" class="empty-cell">No bookings yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Profile Management</h2>
+                        <form id="profile-form" class="stack-form mt-16">
+                            <div class="form-group">
+                                <label for="prof-name">Full Name *</label>
+                                <input type="text" id="prof-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prof-email">Email Address</label>
+                                <input type="email" id="prof-email">
+                            </div>
+                            <div class="form-group">
+                                <label for="prof-phone">Phone Number</label>
+                                <input type="tel" id="prof-phone">
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Save Profile</button>
+                        </form>
+
+                        <hr class="divider mt-20">
+                        <h3 class="mt-16">Change Password</h3>
+                        <form id="cust-change-pw-form" class="stack-form mt-16">
+                            <div class="form-group">
+                                <label for="cust-old-pw">Current Password *</label>
+                                <input type="password" id="cust-old-pw" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cust-new-pw">New Password *</label>
+                                <input type="password" id="cust-new-pw" minlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-outline">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ADMIN DASHBOARD VIEW -->
+        <section id="view-admin-dashboard" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Hotel Management Admin Dashboard</h1>
+                        <p class="muted">Authorized administrator console for rooms, reservations, customers, payments, and reports</p>
+                    </div>
+                    <button class="btn btn-secondary" id="admin-refresh-btn">Refresh All Data</button>
+                </div>
+
+                <div id="adm-temp-pw-banner" class="warning-banner hidden mt-16">
+                    <span><strong>Security Reminder:</strong> You are currently using the initial temporary administrator password.</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="adm-open-change-pw-btn" style="margin-left:12px;">Change Password</button>
+                </div>
+
+                <div class="stats-grid stats-6">
+                    <div class="stat-card stat-blue">
+                        <span class="stat-label">Total Rooms</span>
+                        <strong class="stat-value" id="adm-total-rooms">0</strong>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <span class="stat-label">Available Rooms</span>
+                        <strong class="stat-value" id="adm-avail-rooms">0</strong>
+                    </div>
+                    <div class="stat-card stat-red">
+                        <span class="stat-label">Occupied Rooms</span>
+                        <strong class="stat-value" id="adm-occ-rooms">0</strong>
+                    </div>
+                    <div class="stat-card stat-teal">
+                        <span class="stat-label">Total Customers</span>
+                        <strong class="stat-value" id="adm-total-customers">0</strong>
+                    </div>
+                    <div class="stat-card stat-blue">
+                        <span class="stat-label">Total Reservations</span>
+                        <strong class="stat-value" id="adm-total-res">0</strong>
+                    </div>
+                    <div class="stat-card stat-amber">
+                        <span class="stat-label">Confirmed Revenue</span>
+                        <strong class="stat-value" id="adm-revenue">Rs. 0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-tabs mt-24">
+                    <button class="admin-tab active" data-admin-tab="rooms">Manage Rooms</button>
+                    <button class="admin-tab" data-admin-tab="reservations">Reservations</button>
+                    <button class="admin-tab" data-admin-tab="customers">Customers</button>
+                    <button class="admin-tab" data-admin-tab="payments">Payment Records</button>
+                    <button class="admin-tab" data-admin-tab="reports">Booking Reports &amp; Admins</button>
+                </div>
+
+                <!-- Admin Tab: Rooms CRUD -->
+                <div id="admin-pane-rooms" class="admin-pane active card mt-16">
+                    <div class="booking-layout">
+                        <div>
+                            <h2 id="adm-room-form-title">Add / Edit Room</h2>
+                            <form id="adm-room-form" class="form-grid-2 mt-16">
+                                <div class="form-group">
+                                    <label for="adm-rm-no">Room Number *</label>
+                                    <input type="text" id="adm-rm-no" placeholder="e.g. 105" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adm-rm-cat">Category *</label>
+                                    <select id="adm-rm-cat">
+                                        <option value="Standard Room">Standard Room</option>
+                                        <option value="Deluxe Room">Deluxe Room</option>
+                                        <option value="Executive Suite">Executive Suite</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adm-rm-floor">Floor *</label>
+                                    <input type="number" id="adm-rm-floor" min="1" max="50" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adm-rm-price">Price / Night (Rs.) *</label>
+                                    <input type="number" id="adm-rm-price" min="100" step="50" value="2800" required>
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="adm-rm-desc">Description *</label>
+                                    <input type="text" id="adm-rm-desc" placeholder="Spacious modern room..." required>
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="adm-rm-fac">Facilities (comma-separated) *</label>
+                                    <input type="text" id="adm-rm-fac" placeholder="King Bed, TV, Work Desk, Attached Bathroom" required>
+                                </div>
+                                <label class="checkbox-inline span-2">
+                                    <input type="checkbox" id="adm-rm-avail" checked>
+                                    <span>Available for booking (uncheck for maintenance)</span>
+                                </label>
+                                <div class="btn-group span-2">
+                                    <button type="submit" class="btn btn-primary" id="adm-rm-save-btn">Save Room</button>
+                                    <button type="button" class="btn btn-outline" id="adm-rm-reset-btn">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div>
+                            <h2>All Hotel Rooms</h2>
+                            <div class="table-wrap mt-16">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Room</th>
+                                            <th>Category</th>
+                                            <th>Rate</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adm-rooms-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Tab: Reservations -->
+                <div id="admin-pane-reservations" class="admin-pane card mt-16 hidden">
+                    <div class="card-header">
+                        <h2>All Reservations</h2>
+                        <div class="inline-search">
+                            <input type="text" id="adm-res-search" placeholder="Search Booking ID, Guest, Phone, Room">
+                            <button class="btn btn-secondary btn-sm" id="adm-res-filter-btn">Filter</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest</th>
+                                    <th>Room</th>
+                                    <th>Dates</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-res-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Tab: Customers -->
+                <div id="admin-pane-customers" class="admin-pane card mt-16 hidden">
+                    <h2>Registered Customers</h2>
+                    <div class="table-wrap mt-16">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Verified</th>
+                                    <th>Bookings</th>
+                                    <th>Total Spent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-cust-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Tab: Payments -->
+                <div id="admin-pane-payments" class="admin-pane card mt-16 hidden">
+                    <h2>Payment Records (Simulated)</h2>
+                    <div class="table-wrap mt-16">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Booking ID</th>
+                                    <th>Method</th>
+                                    <th>Details</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-pay-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Tab: Reports & Admin Provisioning -->
+                <div id="admin-pane-reports" class="admin-pane card mt-16 hidden">
+                    <div class="booking-layout">
+                        <div>
+                            <h2>Booking &amp; Revenue Report by Category</h2>
+                            <div class="table-wrap mt-16">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Total</th>
+                                            <th>Confirmed</th>
+                                            <th>Cancelled</th>
+                                            <th>Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adm-reports-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2>Provision Additional Administrator</h2>
+                            <p class="muted">New administrators are required to change their temporary password on first sign in.</p>
+                            <form id="adm-provision-form" class="stack-form mt-16">
+                                <div class="form-group">
+                                    <label for="prov-name">Full Name *</label>
+                                    <input type="text" id="prov-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prov-email">Administrator Email *</label>
+                                    <input type="email" id="prov-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prov-pw">Temporary Password *</label>
+                                    <input type="password" id="prov-pw" minlength="6" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Provision Admin Account</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE 3D ROOM EXPLORER VIEW -->
+        <section id="view-3d" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Interactive 3D Room Visualization</h1>
+                        <p class="muted">Drag to rotate, scroll to zoom, and inspect every architectural feature before booking</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline btn-sm viewer-cat-btn active" data-3d-cat="Standard Room">Standard Room</button>
+                        <button class="btn btn-outline btn-sm viewer-cat-btn" data-3d-cat="Deluxe Room">Deluxe Room</button>
+                        <button class="btn btn-outline btn-sm viewer-cat-btn" data-3d-cat="Executive Suite">Executive Suite</button>
+                    </div>
+                </div>
+
+                <div class="viewer-3d-layout">
+                    <div class="card viewer-canvas-card">
+                        <div class="viewer-toolbar">
+                            <span id="viewer-3d-status" class="muted">Initializing 3D WebGL viewer...</span>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-3d-zoom-in">Zoom +</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-3d-zoom-out">Zoom -</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-3d-reset">Reset View</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btn-3d-rotate">Auto-Rotate: ON</button>
+                            </div>
+                        </div>
+                        <div id="three-canvas-host" class="three-canvas-host"></div>
+                    </div>
+
+                    <div class="card viewer-info-card">
+                        <h2 id="viewer-3d-title">Standard Room</h2>
+                        <ul id="viewer-3d-highlights" class="feature-list mt-16"></ul>
+                        <hr class="divider mt-16">
+                        <h3 class="mt-16">Available Rooms in This Category</h3>
+                        <div id="viewer-3d-room-list" class="viewer-room-list mt-16"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ROOM SEARCH VIEW -->
+        <section id="view-rooms" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Rooms &amp; Availability Search</h1>
+                        <p class="muted">Filter by dates, room category, or keyword and reserve an available room</p>
+                    </div>
+                </div>
+
+                <div class="card filter-card">
+                    <form id="rooms-search-form" class="filter-grid">
+                        <div class="form-group">
+                            <label for="search-checkin">Check-In Date</label>
+                            <input type="date" id="search-checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="search-checkout">Check-Out Date</label>
+                            <input type="date" id="search-checkout" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="search-category">Room Category</label>
+                            <select id="search-category">
+                                <option value="All Categories">All Categories</option>
+                                <option value="Standard Room">Standard Room</option>
+                                <option value="Deluxe Room">Deluxe Room</option>
+                                <option value="Executive Suite">Executive Suite</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="search-keyword">Keyword (Room / Facility)</label>
+                            <input type="text" id="search-keyword" placeholder="e.g. Balcony, Desk, 201">
+                        </div>
+                        <div class="filter-actions">
+                            <button type="submit" class="btn btn-primary">Search Available</button>
+                            <button type="button" id="show-all-rooms-btn" class="btn btn-secondary">Show All Rooms</button>
+                        </div>
+                    </form>
+                    <p id="rooms-status-banner" class="status-banner"></p>
+                </div>
+
+                <div id="rooms-grid" class="rooms-grid mt-20"></div>
+            </div>
+        </section>
+
+        <!-- 7. BOOKING & PAYMENT SIMULATION VIEW -->
+        <section id="view-book" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Reserve a Room</h1>
+                        <p class="muted">Complete guest details, verify stay dates, and process simulated payment</p>
+                    </div>
+                </div>
+
+                <form id="booking-form" class="booking-layout">
+                    <div class="card">
+                        <h2>1. Guest &amp; Stay Information</h2>
+                        <div class="form-grid-2 mt-16">
+                            <div class="form-group span-2">
+                                <label for="book-name">Customer Name *</label>
+                                <input type="text" id="book-name" placeholder="e.g. Aarav Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-phone">Phone Number *</label>
+                                <input type="tel" id="book-phone" placeholder="10-digit mobile number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-email">Email Address *</label>
+                                <input type="email" id="book-email" placeholder="guest@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-checkin">Check-In Date *</label>
+                                <input type="date" id="book-checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-checkout">Check-Out Date *</label>
+                                <input type="date" id="book-checkout" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-category">Room Category *</label>
+                                <select id="book-category">
+                                    <option value="Standard Room">Standard Room</option>
+                                    <option value="Deluxe Room">Deluxe Room</option>
+                                    <option value="Executive Suite">Executive Suite</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-room">Available Room *</label>
+                                <select id="book-room" required></select>
+                            </div>
+                        </div>
+
+                        <div class="room-preview-box mt-16" id="book-room-preview">
+                            Select dates and a room to view floor, occupancy, and included facilities.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h2>2. Fare &amp; Simulated Payment</h2>
+                            <span class="demo-pill">Demo Payment Only</span>
+                        </div>
+
+                        <div class="fare-box mt-16">
+                            <div class="fare-row"><span>Selected Room</span><strong id="fare-room">-</strong></div>
+                            <div class="fare-row"><span>Price per Night</span><strong id="fare-rate">Rs. 0.00</strong></div>
+                            <div class="fare-row"><span>Number of Nights</span><strong id="fare-nights">0</strong></div>
+                            <div class="fare-divider"></div>
+                            <div class="fare-row fare-total"><span>Total Payable Amount</span><strong id="fare-total">Rs. 0.00</strong></div>
+                        </div>
+
+                        <div class="mt-16">
+                            <label class="field-label">Select Payment Method (Simulated)</label>
+                            <div class="payment-methods">
+                                <label class="radio-pill">
+                                    <input type="radio" name="paymentMethod" value="UPI" checked>
+                                    <span>UPI</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="paymentMethod" value="Credit Card">
+                                    <span>Credit Card</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="paymentMethod" value="Debit Card">
+                                    <span>Debit Card</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="upi-fields" class="payment-subform mt-16">
+                            <div class="form-group">
+                                <label for="pay-upi">UPI ID *</label>
+                                <input type="text" id="pay-upi" value="guest@oksbi" placeholder="e.g. name@oksbi">
+                                <small class="hint">Tip: Use <code>fail@upi</code> or enable Test Mode below to simulate payment failure.</small>
+                            </div>
+                        </div>
+
+                        <div id="card-fields" class="payment-subform mt-16 hidden">
+                            <div class="form-grid-2">
+                                <div class="form-group span-2">
+                                    <label for="pay-card">16-Digit Card Number *</label>
+                                    <input type="text" id="pay-card" value="4111222233334444" maxlength="19" placeholder="4111 2222 3333 4444">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pay-expiry">Expiry (MM/YY) *</label>
+                                    <input type="text" id="pay-expiry" value="12/28" maxlength="5" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pay-cvv">CVV (3 digits) *</label>
+                                    <input type="password" id="pay-cvv" value="123" maxlength="3" placeholder="123">
+                                </div>
+                            </div>
+                            <small class="hint">Tip: Card ending in <code>0000</code> simulates a bank decline.</small>
+                        </div>
+
+                        <label class="checkbox-row mt-16">
+                            <input type="checkbox" id="simulate-failure">
+                            <span>Simulate Payment Failure (Test Mode)</span>
+                        </label>
+
+                        <div class="btn-group mt-20 justify-end">
+                            <button type="button" id="book-reset-btn" class="btn btn-outline">Reset Form</button>
+                            <button type="submit" id="book-submit-btn" class="btn btn-primary">Confirm Booking &amp; Pay</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 8. MANAGE & CANCELLATION VIEW -->
+        <section id="view-cancel" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Manage &amp; Cancel Reservation</h1>
+                        <p class="muted">Search by Booking ID or pick an active reservation to inspect details and issue a simulated refund</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <form id="cancel-lookup-form" class="inline-search">
+                        <input type="text" id="cancel-booking-id" placeholder="Enter Booking ID (e.g. HRS-20261216-1234)" required>
+                        <button type="submit" class="btn btn-secondary">Find Reservation</button>
+                    </form>
+                    <div id="cancel-detail-panel" class="cancel-detail-box mt-16 hidden"></div>
+                </div>
+
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h2>Active Confirmed Reservations</h2>
+                        <button class="btn btn-outline btn-sm" id="cancel-refresh-btn">Refresh List</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Room</th>
+                                    <th>Category</th>
+                                    <th>Check-In</th>
+                                    <th>Check-Out</th>
+                                    <th>Total (Rs.)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cancel-active-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. BOOKING HISTORY VIEW -->
+        <section id="view-history" class="view">
+            <div class="container section-pad">
+                <div class="section-header">
+                    <div>
+                        <h1>Booking History &amp; Receipts</h1>
+                        <p class="muted">Complete record of your customer stays, payment statuses, and cancellations</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <form id="history-filter-form" class="inline-search">
+                        <input type="text" id="history-keyword" placeholder="Search by Booking ID, Customer Name, Phone, or Room No">
+                        <select id="history-status">
+                            <option value="All">All Statuses</option>
+                            <option value="CONFIRMED">CONFIRMED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                        <button type="submit" class="btn btn-secondary">Filter</button>
+                        <button type="button" id="history-reset-btn" class="btn btn-outline">Reset</button>
+                    </form>
+
+                    <div class="table-wrap mt-16">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Phone &amp; Email</th>
+                                    <th>Room</th>
+                                    <th>Dates</th>
+                                    <th>Nights</th>
+                                    <th>Total (Rs.)</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>Grand Horizon Hotel Reservation System &bull; Spring Boot + SQLite + Three.js</span>
+            <span class="muted">Payments shown are simulated for demonstration only.</span>
+        </div>
+    </footer>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Reservation Details</h3>
+                <button id="modal-close-btn" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div class="modal-footer" id="modal-footer">
+                <button id="modal-ok-btn" class="btn btn-primary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script type="module" src="/js/room3d.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
